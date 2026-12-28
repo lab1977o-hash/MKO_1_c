@@ -1,5 +1,5 @@
 [project]
-name = "دفتر حساب"
+name = "MKO_1_0"
 version = "1.0.0"
 description = "تطبيق إدارة الحسابات"
 dependencies = [
