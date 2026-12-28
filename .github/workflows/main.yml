@@ -22,5 +22,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MKO_2_2-APK
+          name: MKO_1_0-APK
           path: build/apk/*.apk
