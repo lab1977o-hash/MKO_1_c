@@ -1,0 +1,11 @@
+[project]
+name = "دفتر حساب"
+version = "1.0.0"
+description = "تطبيق إدارة الحسابات"
+dependencies = [
+    "flet",
+]
+
+[tool.flet]
+org = "com.mko"
+product = "الحسابات"
