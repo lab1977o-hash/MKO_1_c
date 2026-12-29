@@ -150,7 +150,7 @@ def main(page: ft.Page):
 
         curt = ft.Dropdown(
             label="العملة",
-            width=90,
+            width=120,
             dense=True,
 	    height=35,
             text_size=13,
@@ -689,9 +689,9 @@ def main(page: ft.Page):
                 ft.Button("حفظ", width=75, on_click=save_data, bgcolor="#16A34A", color="white"),
                 ft.Button("تعديل", width=82, on_click=update_data, bgcolor="#2563EB", color="white"),
                 ft.Button("حذف", width=82, on_click=delete_data, bgcolor="#DC2626", color="white"),
-                ft.Button("تصدير CSV", width=115, on_click=export_csv, bgcolor="#0D9488", color="white"),
+                ft.Button("جديد", width=80, on_click=clear_fields, bgcolor="#6B7280", color="white"),
+                ft.Button("تصدير CSV", width=135, on_click=export_csv, bgcolor="#0D9488", color="white"),
                 ft.Button("تغيير كلمة السر", width=140, on_click=open_pass_dialog, bgcolor="#D97706", color="white"),
-                ft.Button("تفريغ / سجل جديد", width=150, on_click=clear_fields, bgcolor="#6B7280", color="white"),
             ], wrap=True, spacing=3),
             ft.Divider(height=5, color="#3F3F3C"),
             table_section,
@@ -763,4 +763,5 @@ def main(page: ft.Page):
 if __name__ == "__main__":
     ft.run(main)
 
-    ##    ft.run(main, view=ft.AppView.WEB_BROWSER)
+
+##    ft.run(main, view=ft.AppView.WEB_BROWSER)
