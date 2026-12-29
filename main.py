@@ -113,7 +113,7 @@ def main(page: ft.Page):
             snack.open = True
             page.update()
 
-        def create_input(label_text, width=150, height=None, keyboard_type=ft.KeyboardType.TEXT, hint_text=None, value=None, on_change=None):
+        def create_input(label_text, width=160, height=None, keyboard_type=ft.KeyboardType.TEXT, hint_text=None, value=None, on_change=None):
             return ft.TextField(
                 label=label_text,
                 hint_text=hint_text,
@@ -142,9 +142,9 @@ def main(page: ft.Page):
 
         today_str = get_today_str()
 
-        idt = create_input("الرقم", width=45, keyboard_type=ft.KeyboardType.NUMBER, value=get_next_id())
-        datet = create_input("التاريخ", width=100, value=today_str, hint_text=today_str, on_change=lambda e: update_totals())
-        namet = create_input("الاسم", width=150)
+        idt = create_input("الرقم", width=50, keyboard_type=ft.KeyboardType.NUMBER, value=get_next_id())
+        datet = create_input("التاريخ", width=110, value=today_str, hint_text=today_str, on_change=lambda e: update_totals())
+        namet = create_input("الاسم", width=160)
         dest = create_input("الوصف", width=200)
         monyt = create_input("المبلغ", width=100, keyboard_type=ft.KeyboardType.NUMBER)
 
@@ -174,7 +174,7 @@ def main(page: ft.Page):
 
         typet = ft.Dropdown(
             label="النوع",
-            width=100,
+            width=150,
             dense=True,
             text_size=13,
             height=35,
@@ -314,7 +314,7 @@ def main(page: ft.Page):
         search_box = create_input("بحث بالرقم أو الاسم أو الوصف أو التاريخ...", width=150, on_change=lambda e: load_data())
         filter_type = ft.Dropdown(
             label="تصفية حسب النوع",
-            width=100,
+            width=150,
             dense=True,
             text_size=13,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=6),
@@ -681,18 +681,18 @@ def main(page: ft.Page):
 
         page.add(
             ft.Row([
-                ft.Text("نظام إدارة الحسابات - MKO", size=20, weight=ft.FontWeight.BOLD, color="#C7C7A1"),
-                ft.Button("إنهاء البرنامج", on_click=exit_app, bgcolor="#991B1B", color="white"),
+                ft.Text("نظام إدارة الحسابات - MKO", size=15, weight=ft.FontWeight.BOLD, color="#C7C7A1"),
+                ft.Button("إنهاء البرنامج", width=120, on_click=exit_app, bgcolor="#991B1B", color="white"),
             ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, wrap=True),
-            ft.Row([idt, datet, namet, dest, monyt, curt, typet], wrap=True, spacing=8),
+            ft.Row([idt, datet, namet, dest, monyt, curt, typet], wrap=True, spacing=5),
             ft.Row([
-                ft.Button("حفظ", on_click=save_data, bgcolor="#16A34A", color="white"),
-                ft.Button("تعديل", on_click=update_data, bgcolor="#2563EB", color="white"),
-                ft.Button("حذف", on_click=delete_data, bgcolor="#DC2626", color="white"),
-                ft.Button("تغيير كلمة السر", on_click=open_pass_dialog, bgcolor="#D97706", color="white"),
-                ft.Button("تفريغ / سجل جديد", on_click=clear_fields, bgcolor="#6B7280", color="white"),
-                ft.Button("تصدير CSV", on_click=export_csv, bgcolor="#0D9488", color="white"),
-            ], wrap=True, spacing=8),
+                ft.Button("حفظ", width=75, on_click=save_data, bgcolor="#16A34A", color="white"),
+                ft.Button("تعديل", width=82, on_click=update_data, bgcolor="#2563EB", color="white"),
+                ft.Button("حذف", width=82, on_click=delete_data, bgcolor="#DC2626", color="white"),
+                ft.Button("تصدير CSV", width=115, on_click=export_csv, bgcolor="#0D9488", color="white"),
+                ft.Button("تغيير كلمة السر", width=140, on_click=open_pass_dialog, bgcolor="#D97706", color="white"),
+                ft.Button("تفريغ / سجل جديد", width=150, on_click=clear_fields, bgcolor="#6B7280", color="white"),
+            ], wrap=True, spacing=3),
             ft.Divider(height=5, color="#3F3F3C"),
             table_section,
         )
@@ -740,7 +740,7 @@ def main(page: ft.Page):
         border=ft.Border.all(1, "#3F3F3C"),
         content=ft.Column([
             ft.Icon(ft.Icons.LOCK_OUTLINE, size=48, color="#C7C7A1"),
-            ft.Text("نظام إدارة الحسابات - MKO", size=20, weight=ft.FontWeight.BOLD, color="#C7C7A1"),
+            ft.Text("نظام إدارة الحسابات - MKO", size=18, weight=ft.FontWeight.BOLD, color="#C7C7A1"),
             ft.Text("البرنامج محمي بكلمة مرور", size=13, color="#9CA3AF"),
             ft.Divider(height=10, color="transparent"),
             pass_input,
@@ -763,4 +763,4 @@ def main(page: ft.Page):
 if __name__ == "__main__":
     ft.run(main)
 
-##     ft.run(main, view=ft.AppView.WEB_BROWSER)
+    ##    ft.run(main, view=ft.AppView.WEB_BROWSER)
